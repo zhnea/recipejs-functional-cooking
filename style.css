@@ -1,37 +1,101 @@
 /* ------------------- Controls / Buttons ------------------- */
-
 .controls {
-
-display: flex;
-flex-wrap: wrap;
-justify-content: center;
-gap: 1rem;
-margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 
 .controls .filters,
 .controls .sorts {
-display: flex;
-gap: 0.5rem;
-flex-wrap: wrap;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .controls button {
-padding: 0.5rem 1rem;
-border: none;
-border-radius: 8px;
-background-color: #667eea;
-color: white;
-cursor: pointer;
-font-size: 0.9rem;
-transition: background-color 0.3s ease, transform 0.2s ease;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #667eea;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .controls button:hover {
-background-color: #556cd6;
-transform: translateY(-2px);
+  background-color: #556cd6;
+  transform: translateY(-2px);
 }
 
 .controls button.active {
-background-color: #764ba2;
+  background-color: #764ba2;
+}
+
+/* ------------------- Recipe Card ------------------- */
+.recipe-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ------------------- Toggle Buttons ------------------- */
+.toggle-btn {
+  margin-top: 0.5rem;
+  margin-right: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  background-color: #f97316;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.toggle-btn:hover {
+  background-color: #ea580c;
+  transform: translateY(-2px);
+}
+
+/* ------------------- Expandable Sections ------------------- */
+/* Hidden by default */
+.steps-container,
+.ingredients-container {
+  display: none;                /* Hidden initially */
+  margin-top: 0.5rem;           /* Spacing from buttons */
+  padding-left: 1rem;           /* Indent content */
+  background-color: #f9f9f9;    /* Slight highlight */
+  border-left: 3px solid #667eea; /* Visual cue */
+  border-radius: 4px;
+}
+
+/* Visible when toggled */
+.steps-container.visible,
+.ingredients-container.visible {
+  display: block;
+}
+
+/* ------------------- Nested Steps ------------------- */
+.steps-container ol {
+  padding-left: 0;              /* Remove default padding */
+  margin: 0;
+}
+
+.steps-container li {
+  margin: 5px 0;                /* Space between steps */
+  line-height: 1.4;
+  position: relative;
+}
+
+/* Arrow indicator for substeps */
+.steps-container li::before {
+  content: "→";
+  position: absolute;
+  left: -1.2em;                 /* Adjust depending on nesting */
+  color: #764ba2;
 }
